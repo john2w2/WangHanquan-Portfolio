@@ -1,5 +1,8 @@
+* {
+  box-sizing: border-box;
+}
+
 html, body {
-  height: 100%;
   margin: 0;
 }
 
@@ -53,38 +56,101 @@ footer {
   color: white;
 }
 
-.hero {
+/* =========================
+   Two-Column Sticky Layout
+   ========================= */
+.page-layout {
+  flex: 1;
+  width: 100%;
   max-width: 1100px;
-  margin: 50px auto;
+  margin: 2.5rem auto;
   padding: 0 20px;
+  display: flex;
+  align-items: flex-start; /* Required for position: sticky */
+  gap: 3rem;
 }
 
-.profile-container {
+.sidebar {
+  flex: 0 0 240px;
+  position: sticky;
+  top: 2rem;
+}
+
+.sidebar .profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.sidebar-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.35rem 0;
+}
+
+.sidebar-bio {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin: 0 0 1.25rem 0;
+}
+
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sidebar-links li,
+.sidebar-links a {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 50px;
-  flex-wrap: wrap;
+  gap: 0.65rem;
+  color: #374151;
+  text-decoration: none;
+  font-size: 0.95rem;
 }
 
-.profile-photo {
-  width: 260px;
-  height: auto;
-  border-radius: 16px;
-  object-fit: cover;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-  flex-shrink: 0;
+.sidebar-links a:hover {
+  color: #111827;
+  text-decoration: underline;
 }
 
-.intro-text {
+.sidebar-links i {
+  width: 1.2rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.icon-location { color: #111827; }
+.icon-email    { color: #4b5563; }
+.icon-linkedin { color: #0077b5; }
+.icon-github   { color: #181717; }
+.icon-scholar  { color: #4b5563; }
+
+.main-content {
   flex: 1;
-  min-width: 280px;
-  max-width: 700px;
+  min-width: 0;
+}
+
+/* Override default section margins inside the two-column layout */
+.main-content section {
+  max-width: none;
+  margin: 0 0 2rem 0;
+  padding: 0;
 }
 
 .intro-text h2 {
   margin-top: 0;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   color: #111827;
 }
 
@@ -92,23 +158,9 @@ footer {
   margin-bottom: 16px;
 }
 
-@media (max-width: 768px) {
-  .image-row {
-    flex-direction: column;
-  }
-
-  .image-row img {
-    width: 100%;
-  }
-}
-
-.image-row img {
-  width: 48%;
-  max-width: 450px;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-}
-
+/* =========================
+   Media & Gallery Layouts
+   ========================= */
 .image-row {
   display: flex;
   gap: 20px;
@@ -119,11 +171,12 @@ footer {
 }
 
 .image-row img {
-  width: 48%;          /* makes them side by side */
-  max-width: 500px;    /* prevents them from being huge */
+  width: 48%;
+  max-width: 500px;
   height: auto;
   border-radius: 10px;
   object-fit: cover;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 .media-grid {
@@ -165,7 +218,38 @@ footer {
   object-fit: cover;
 }
 
+/* =========================
+   Mobile Responsive Rules
+   ========================= */
 @media (max-width: 768px) {
+  .page-layout {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar {
+    position: static;
+    flex: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .sidebar .profile-photo {
+    margin: 0 auto 1rem auto;
+  }
+
+  .sidebar-links {
+    align-items: center;
+  }
+
+  .image-row {
+    flex-direction: column;
+  }
+
+  .image-row img {
+    width: 100%;
+  }
+
   .media-grid {
     grid-template-columns: 1fr;
   }

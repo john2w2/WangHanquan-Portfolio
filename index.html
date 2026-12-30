@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>🤖 Hanquan Wang | Portfolio</title>
+  <!-- Font Awesome for sidebar icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
@@ -16,38 +18,78 @@
       <a href="projects.html">Projects</a>
       <a href="work.html">Work</a>
       <a href="awards.html">Awards</a>
-      <a href="contact.html">Contact</a>
+      <!-- <a href="contact.html">Contact</a> -->
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="profile-container">
-      
-        <img src="images/headshot.png" alt="Hanquan Wang" class="profile-photo">
-        <div class="intro-text">
-          <h2>About Me</h2>
+  <div class="page-layout">
+    <!-- Sticky Left Sidebar -->
+    <aside class="sidebar">
+      <img src="images/headshot.png" alt="Hanquan Wang" class="profile-photo">
+      <h2 class="sidebar-name">Hanquan (John) Wang</h2>
+      <p class="sidebar-bio">M.Sc. Student at UW</p>
+
+      <ul class="sidebar-links">
+        <li>
+          <i class="fa-solid fa-location-dot icon-location"></i>
+          <span>Seattle, WA, USA</span>
+        </li>
+        <li>
+          <a href="mailto:hw328@uw.edu">
+            <i class="fa-solid fa-envelope icon-email"></i>
+            <span>Email</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/hanquanwang/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin icon-linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <!-- <li>
+          <a href="https://github.com/john2w2" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github icon-github"></i>
+            <span>GitHub</span>
+          </a>
+        </li> -->
+        <li>
+          <a href="https://scholar.google.com/citations?user=Hg6PUt8AAAAJ&hl=en" target="_blank" rel="noopener">
+            <i class="fa-solid fa-graduation-cap icon-scholar"></i>
+            <span>Google Scholar</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Scrollable Right Content -->
+    <main class="main-content">
+      <section class="intro-text">
+        <h2>About Me</h2>
         <p>
-          My name is John Wang. I am currently pursuing M.Sc. in Mechanical Engineering at the University of Washington in the 
-          <a href="https://depts.washington.edu/airlab/" target="_blank">
+          My name is John. I am currently pursuing M.Sc. in Mechanical Engineering at the University of Washington in the
+          <a href="https://depts.washington.edu/airlab/" target="_blank" rel="noopener">
             Autonomous Insect Robotics Lab</a>, advised by
-          <a href="https://faculty.washington.edu/minster/index.html" target="_blank">
+          <a href="https://faculty.washington.edu/minster/index.html" target="_blank" rel="noopener">
             Sawyer B. Fuller</a>.
           I earned my B.S. in Mechanical Engineering at UW with a concentration in Mechatronics.
         </p>
+
+        <h2>News</h2>
         <p>
-          My interests are centered around control systems, robotic manipulation, robot locomotion, and bio-inspired adaptability. 
-          I enjoy combining mechanical design, software integration, and precision control to build robotic systems that are both practical and impactful.
+          <strong>[September 2026]</strong> DirectHop, a new one-gram direct-drive robot, goes to
+          <a href="https://2026.ieee-iros.org/" target="_blank" rel="noopener">IROS 2026</a>!
+          <a href="https://www.washington.edu/news/2026/09/23/directhop-hopping-robot/" target="_blank" rel="noopener">[UW ME News]</a>
+          <a href="https://komonews.com/news/arc-seattle/university-of-washington-researchers-develop-tiny-hopping-robot" target="_blank" rel="noopener">[KOMO News]</a>
         </p>
-          <h2>News:</h2>
-          <p><strong> [September 2026] </strong> DirectHop, a new one-gram robot, goes to <a href="https://2026.ieee-iros.org/" target="_blank">IROS 2026</a>!
-          <a href="https://www.washington.edu/news/2026/09/23/directhop-hopping-robot/" target="_blank">[UW ME News]</a>
-          <a href="https://komonews.com/news/arc-seattle/university-of-washington-researchers-develop-tiny-hopping-robot" target="_blank">[KOMO News]</a> </p>
+        <p>
+          <strong>[June 2026]</strong> Started as an Advanced manufacturing Engineer Intern at Apple. 
         </p>
-        </div>
-      </div>
-    </section>
-  </main>
+        <p>
+          <strong>[January 2026]</strong> Presented our work on vortex generators at AIAA SciTech Forum. 
+        </p>
+      </section>
+    </main>
+  </div>
 
   <footer>
     <p>© 2026 Hanquan Wang. All rights reserved.</p>
